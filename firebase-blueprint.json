@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Pegawai": {
+      "title": "Pegawai",
+      "description": "Data pegawai",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "nip": { "type": "string" },
+        "pangkatGolongan": { "type": "string" },
+        "jabatan": { "type": "string" },
+        "unitKerja": { "type": "string" },
+        "masaKerjaGolonganTahun": { "type": "number" },
+        "masaKerjaGolonganBulan": { "type": "number" },
+        "gajiPokokLama": { "type": "number" },
+        "gajiPokokBaru": { "type": "number" },
+        "tmtGajiPokokBaru": { "type": "string" },
+        "tanggalKGBBerikutnya": { "type": "string" }
+      },
+      "required": ["nama", "nip"]
+    },
+    "SuratKeputusan": {
+      "title": "Surat Keputusan",
+      "description": "Data SK",
+      "type": "object",
+      "properties": {
+        "pegawaiId": { "type": "string" },
+        "nomor": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "perihal": { "type": "string" }
+      },
+      "required": ["pegawaiId", "nomor"]
+    },
+    "KenaikanGajiBerkala": {
+      "title": "Kenaikan Gaji Berkala",
+      "description": "Data KGB",
+      "type": "object",
+      "properties": {
+        "pegawaiId": { "type": "string" },
+        "nomor": { "type": "string" },
+        "tanggal": { "type": "string" },
+        "gajiLama": { "type": "number" },
+        "gajiBaru": { "type": "number" },
+        "berlakuMulai": { "type": "string" }
+      },
+      "required": ["pegawaiId", "nomor"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Document templates",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "base64Content": { "type": "string" }
+      },
+      "required": ["type", "base64Content"]
+    }
+  },
+  "firestore": {
+    "/pegawai/{pegawaiId}": {
+      "schema": { "$ref": "#/entities/Pegawai" },
+      "description": "Koleksi data pegawai"
+    },
+    "/sk/{skId}": {
+      "schema": { "$ref": "#/entities/SuratKeputusan" },
+      "description": "Koleksi data SK"
+    },
+    "/kgb/{kgbId}": {
+      "schema": { "$ref": "#/entities/KenaikanGajiBerkala" },
+      "description": "Koleksi data KGB"
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/Template" },
+      "description": "Koleksi template dokumen"
+    }
+  }
+}
